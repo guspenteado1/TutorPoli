@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+
+
+{% block content %}
+<style>
+  .card {
+    box-shadow: 0 16px 48px #6a6a6b;
+  }
+</style>
+<div class="container">
+  <div class="row">
+    <div class="col-md-8 mt-3 left">
+      <div class="card mb-4">
+        <div class="card-body">
+<h1>{{ disciplina.name }}</h1>
+  <ul>
+    {% for tutor in tutors %}
+      <li>{{ tutor.user.username }}</li>
+    {% empty %} 
+    <p>Não há tutores para essa disciplina ainda</p>
+    {% endfor %}
+    <button id="loadMore" class="btn btn-primary">Carregar mais</button>
+  </ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="container"><a href="{% url 'disciplina_detail' disciplina_id=disciplina.id %}" class="btn btn-primary">Voltar para a disciplina</a></div>
+<script>
+    window.onload = function() {
+        var items = document.getElementsByClassName('tutor');
+        var loadMoreButton = document.getElementById('loadMore');
+        var count = 3;
+  
+        for (var i = count; i < items.length; i++) {
+            items[i].style.display = 'none';
+        }
+        loadMoreButton.onclick = function() {
+            var nextCount = count + 5;
+            for (var i = count; i < nextCount && i < items.length; i++) {
+                items[i].style.display = 'block';
+            }
+            count = nextCount;
+            if (count >= items.length) {
+                loadMoreButton.style.display = 'none';
+            }
+        };
+        if (items.length === 0) {
+            loadMoreButton.style.display = 'none';
+        }
+    };
+</script>
+{% endblock %}
